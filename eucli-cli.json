@@ -1,0 +1,21 @@
+{
+  "id": "eucli-cli-base",
+  "name": "eucli-cli-base",
+  "description": "Standalone pure-stdlib Go CLI reference template with portable data dir, dual text/JSON output, semantic exit codes, offline embedded guide, and optimistic-lock writes (eucli-cli)",
+  "versionSource": "version.json",
+  "package": {
+    "windowsExecutable": "eucli-cli.exe",
+    "linuxExecutable": "eucli-cli",
+    "include": [
+      "README.md",
+      "docs/README.md",
+      "docs/overview.md",
+      "docs/usage.md",
+      "docs/template-guide.md",
+      "docs/development.md"
+    ]
+  },
+  "verify": {
+    "versionArgs": ["--version"]
+  }
+}

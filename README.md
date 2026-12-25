@@ -1,0 +1,45 @@
+# eucli-cli-base
+
+面向 `eucli` 系列的纯标准库 Go 独立单体 CLI 白板模板仓库（零第三方依赖），完整叠加通用源码仓地基与测试治理底座。
+
+**职责边界**
+- 负责：提供不含具体业务的独立 CLI 本体骨架——内置操作手册与离线多主题 `guide` 分职、默认便携落盘与零 CWD 污染、跨平台文件锁与原子写盘、自身 `config` 读写子命令、人机双模输出与统一语义退出码、文件/`stdin` 防转义通道、写操作乐观锁与 `--dry-run` 预演、分层测试与三平台云端发布接入。
+- 不负责：承载特定业务领域逻辑，也不内嵌 GUI 客户端或隐式后台常驻服务端（需常驻服务端时采用独立双二进制协作）。
+
+## 场景速查
+
+- **基于本模板创建新 CLI**：先看 [模板克隆与改名指南](docs/template-guide.md)，修改唯一身份配置后直接填充业务子命令。
+- **体验白板 CLI**：运行 `go run ./cmd/eucli-cli --help` 看手册、`go run ./cmd/eucli-cli guide` 看离线指南、`go run ./cmd/eucli-cli config show --json` 看便携配置。
+- **改动验收**：快速本机闭环运行 `go -C .dev-tools run ./cmd/run-actions --root .. verify-fast`，全量离线运行 `verify-all-local`（或由 `verify-all` 路由云端 CI）。
+
+## 完整总目录
+
+### 一、使用、模板接入与开发文档（[文档总索引](docs/README.md)）
+
+| 章节 | 干嘛的 | 什么时候翻阅 |
+| --- | --- | --- |
+| [体系概览](docs/overview.md) | 讲清独立单体 CLI 定位、七项内置规范契约与模块边界（同步内嵌为 `guide overview`） | 首次接触本模板或理解 CLI 本体规范落位时 |
+| [配置、输出与安全写操作](docs/usage.md) | 说明便携数据目录、人机双模输出、退出码、文件/`stdin` 通道与乐观锁/`--dry-run`（内嵌为 `guide usage`） | 调用 CLI、对接自动化脚本或扩展写操作子命令时 |
+| [模板克隆与改名指南](docs/template-guide.md) | 列出基于本模板新建独立 CLI 时的必改身份清单与扩展业务子命令步骤 | 拉取本模板启动新 CLI 项目时 |
+| [构建、验证与发布](docs/development.md) | 说明静态可复现编译、分层测试插槽与三平台云端发布预演/正式流 | 本地编译、跑全量验证或准备发版时 |
+
+### 二、开发与治理支撑底座（[开发工具总索引](.dev-tools/README.md)）
+
+| 模块 / 工具 | 干嘛的 | 什么时候翻阅 |
+| --- | --- | --- |
+| [共享支撑底座 (`common/`)](.dev-tools/common/README.md) | 零依赖公共支撑：自隔离会话、进程树回收、哨兵目录、零污染守卫、造数引擎与 CI 路由 | 维护或扩展仓库级验证原子时 |
+| [跨平台动作执行器 (`run-actions`)](.dev-tools/cmd/run-actions/README.md) | 按 `eucli-run.json` 顺序编排薄封装动作并带循环调用栈保护 | 维护分层验证入口时 |
+| [云端 CI 路由器 (`ci-route`)](.dev-tools/cmd/ci-route/README.md) | 将 `verify-all` / `verify-instances` 默认路由云端 CI 并保留 `*-local` 兜底 | 排查云端验证路由或离线兜底时 |
+| [测试数据生成器 (`eucli-testdata`)](.dev-tools/cmd/eucli-testdata/README.md) | 确定性外部目录测试数据生成器（`list` / `generate` / `clean`） | 准备隔离测试数据时 |
+
+### 三、独立验证原子（均可独立直调且自带负向反证）
+
+| 验证原子 | 干嘛的 | 覆盖边界 |
+| --- | --- | --- |
+| [静态文档体检 (`verify-doc-check`)](.dev-tools/cmd/verify-doc-check/README.md) | `edm` 严格一跳文档门禁与双项负向反证 | 死链、野文档、一跳深度与依赖锚点 |
+| [静态密钥扫描 (`verify-secret-scan`)](.dev-tools/cmd/verify-secret-scan/README.md) | `gitleaks` 三模式脱敏扫描与陷阱负向反证 | 工作区、暂存区、全历史与官方规则继承 |
+| [静态代码检查 (`verify-static-lint`)](.dev-tools/cmd/verify-static-lint/README.md) | `gofmt`、`go build`、`go vet` 与 `golangci-lint` | 根 CLI 模块与 `.dev-tools` 双模块基线门禁 |
+| [测试体系元自检 (`verify-test-system`)](.dev-tools/cmd/verify-test-system/README.md) | 校验测试治理体系自身全部硬规范 | 隔离、原子、配置、一跳文档、确定性与洁净度 |
+| [隔离与进程树自检 (`verify-isolation`)](.dev-tools/cmd/verify-isolation/README.md) | 真实探针黑盒验证五项隔离与进程树不变量 | 并发、锁/端口冲突、优先级、孙进程清零与零污染 |
+| [测试数据端到端验收 (`verify-testdata`)](.dev-tools/cmd/verify-testdata/README.md) | 校验造数确定性指纹、追加保旧与路径守卫 | 全生命周期与源码树零污染 |
+| [可复现构建验收 (`verify-repro-build`)](.dev-tools/cmd/verify-repro-build/README.md) | 双目录独立缓存验证正式 CLI 二进制 SHA-256 逐字节一致 | 校验 `./cmd/eucli-cli` 可复现构建与 `--version` 探针 |
