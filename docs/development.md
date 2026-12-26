@@ -13,7 +13,7 @@
 | 静态与元门禁 | `verify-static` | `gofmt` / `go build` / `go vet` / `golangci-lint`（根模块与 `.dev-tools`）、`gitleaks` 三模式密钥扫描、`edm` 一跳文档体检、`verify-test-system` 体系元自检 |
 | 单元与契约 | `verify-unit` | `internal/...` 单测、CLI 七项规范契约测试、属性与模糊测试、`.dev-tools` 全量自测 |
 | 快速本机闭环 | `verify-fast` | `verify-static` + `verify-unit` |
-| 实机与可复现 | `verify-instances` / `verify-instances-local` | 黑盒 CLI 端到端测试、隔离与进程树自检、造数验收、正式 CLI 双目录逐字节可复现构建 |
+| 实机与可复现 | `verify-instances` / `verify-instances-local` | 黑盒 CLI 端到端测试、隔离与进程树自检、造数验收、正式 CLI 双目录逐字节可复现构建、性能基准验收与按仓定制占位提示（`verify-placeholders`） |
 | 整仓交付验收 | `verify-all` / `verify-all-local` | 默认经 `ci-route` 接管/触发双平台云端 CI；离线兜底跑 `verify-all-local` |
 
 ## 三平台云端发布
