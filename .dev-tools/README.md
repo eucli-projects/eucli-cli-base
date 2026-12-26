@@ -33,6 +33,7 @@
 | [cmd/verify-subprocess-safety/](cmd/verify-subprocess-safety/README.md) | 子进程限流与进程树安全终止 |
 | [cmd/verify-security-policy/](cmd/verify-security-policy/README.md) | 安全策略判定验证 |
 | [cmd/verify-build-cache/](cmd/verify-build-cache/README.md) | 云端构建缓存配置与同仓互通 |
+| [cmd/verify-path-centralization/](cmd/verify-path-centralization/README.md) | 路径与文件名函数化归口（去硬拼接） |
 
 ## 自测
 
